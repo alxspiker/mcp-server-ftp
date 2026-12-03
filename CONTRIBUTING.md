@@ -63,7 +63,13 @@ Do not publish from an unmerged feature branch unless the release is intentional
 
 ## Distribution
 
-npm is the distribution channel. Smithery shut down its hosted URLs, API, accounts, API keys, and CLI on October 31, 2026. There is no Smithery install or publish step. `smithery.yaml` and the Smithery Dockerfile are not part of this repository. The Apify Actor builds from `.actor/Dockerfile`.
+npm distributes the package. The [Apify Actor](https://apify.com/theprogrammer/mcp-server-ftp) is the hosted distribution. Smithery shut down its hosted URLs, API, accounts, API keys, and CLI on October 31, 2026. There is no Smithery install or publish step. `smithery.yaml` and the Smithery Dockerfile are not part of this repository.
+
+### Apify hosted builds
+
+Apify's GitHub integration automatically builds the Actor from `.actor/Dockerfile` when changes are pushed or merged to `main`. This does not use GitHub Actions and does not publish to npm. Follow the npm steps above to publish the package separately.
+
+For each release, open the Actor's **Builds** tab. Confirm the `latest` build succeeded and that its log shows the same Git commit as the release tag. A successful npm publish does not confirm that Apify has updated.
 
 ## Release checklist
 
@@ -75,5 +81,6 @@ Before calling a release finished, check that:
 - a GitHub Release exists with the matching `vX.Y.Z` tag
 - the tag points at the release commit on `main`
 - npm shows the new package version
+- the Apify `latest` build succeeded and its log shows the release commit
 
 GitHub access alone does not grant npm publishing access. npm has its own maintainer permissions.
