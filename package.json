@@ -5,7 +5,7 @@
   "main": "build/index.js",
   "type": "module",
   "bin": {
-    "mcp-server-ftp": "./build/index.js"
+    "mcp-server-ftp": "build/index.js"
   },
   "scripts": {
     "build": "tsc",
