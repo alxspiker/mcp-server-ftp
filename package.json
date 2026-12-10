@@ -35,7 +35,7 @@
   "devDependencies": {
     "@types/node": "^20.9.0",
     "@types/ssh2-sftp-client": "^9.0.6",
-    "apify": "^3.7.2",
+    "apify": "^4.0.0",
     "ftp-srv": "^4.6.3",
     "selfsigned": "^5.5.0",
     "ssh2": "^1.17.0",
